@@ -43,8 +43,10 @@ def grafik_ciz():
         ax = sns.barplot(
             x="Veritabani",
             y="Response Time (Sn)",
+            hue="Veritabani",
             data=df_insert_1m,
             palette=["#3498db", "#2ecc71"],
+            legend=False,
         )
         plt.title("1 Million Row Insert Time Comparison", fontsize=14, fontweight="bold")
         plt.ylabel("Time (seconds)", fontsize=12)
@@ -87,8 +89,10 @@ def grafik_ciz():
         ax = sns.barplot(
             x="Veritabani",
             y="Response Time (Sn)",
+            hue="Veritabani",
             data=df_complex_latest,
             palette=["#9b59b6", "#f1c40f"],
+            legend=False,
         )
         plt.title("Complex Query: Category Revenue", fontsize=14, fontweight="bold")
         plt.ylabel("Time (seconds)", fontsize=12)
@@ -110,7 +114,14 @@ def ekstra_grafikleri_ciz():
         }
     )
     plt.figure(figsize=(8, 5))
-    ax = sns.barplot(x="Veritabani", y="Sure", data=join_data, palette=["#3498db", "#2ecc71"])
+    ax = sns.barplot(
+        x="Veritabani",
+        y="Sure",
+        hue="Veritabani",
+        data=join_data,
+        palette=["#3498db", "#2ecc71"],
+        legend=False,
+    )
     plt.title("JOIN vs $lookup Response Time", fontsize=14, fontweight="bold")
     plt.ylabel("Time (seconds)", fontsize=12)
     plt.xlabel("Database Engine", fontsize=12)
@@ -130,14 +141,30 @@ def ekstra_grafikleri_ciz():
     fig, axes = plt.subplots(1, 2, figsize=(12, 5))
     fig.suptitle("Complex Query Hardware Consumption", fontsize=16, fontweight="bold")
 
-    sns.barplot(x="Veritabani", y="CPU", data=hardware_data, palette=["#e74c3c", "#f1c40f"], ax=axes[0])
+    sns.barplot(
+        x="Veritabani",
+        y="CPU",
+        hue="Veritabani",
+        data=hardware_data,
+        palette=["#e74c3c", "#f1c40f"],
+        legend=False,
+        ax=axes[0],
+    )
     axes[0].set_title("Average CPU Usage (%)", fontsize=12)
     axes[0].set_ylabel("CPU (%)", fontsize=11)
     axes[0].set_xlabel("")
     axes[0].set_ylim(0, 25)
     _annotate_bars(axes[0], "%")
 
-    sns.barplot(x="Veritabani", y="RAM", data=hardware_data, palette=["#9b59b6", "#34495e"], ax=axes[1])
+    sns.barplot(
+        x="Veritabani",
+        y="RAM",
+        hue="Veritabani",
+        data=hardware_data,
+        palette=["#9b59b6", "#34495e"],
+        legend=False,
+        ax=axes[1],
+    )
     axes[1].set_title("RAM Usage (MB)", fontsize=12)
     axes[1].set_ylabel("RAM (MB)", fontsize=11)
     axes[1].set_xlabel("")
