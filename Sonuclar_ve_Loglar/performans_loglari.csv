@@ -1,0 +1,39 @@
+Test Turu,Satir Sayisi / Detay,Veritabani,Response Time (Sn),Throughput (Islem/Sn)
+Insert,10000,MySQL,1.7576,5690.0
+Insert,10000,MongoDB,0.2353,42498.0
+Insert,100000,MySQL,17.6332,5671.0
+Insert,100000,MongoDB,2.3376,42778.0
+Insert,1000000,MySQL,158.2219,6320.0
+Insert,1000000,MongoDB,22.8458,43772.0
+Select Single (İndekssiz),ID=500000,MySQL,3.5778,0.28
+Select Single (İndekssiz),ID=500000,MongoDB,2.3402,0.43
+Select Range (İndekssiz),2022 Yili,MySQL,3.9366,0.25
+Select Range (İndekssiz),2022 Yili,MongoDB,0.0018,547.23
+Complex Query (İndekssiz),Kategori Satis,MySQL,2.341,0.43
+Complex Query (İndekssiz),Kategori Satis,MongoDB,0.9243,1.08
+Update (İndekssiz),New York,MySQL,3.4391,0.29
+Update (İndekssiz),New York,MongoDB,0.9616,1.04
+Delete (İndekssiz),Churn Olanlar,MySQL,9.7095,0.1
+Delete (İndekssiz),Churn Olanlar,MongoDB,4.9425,0.2
+Select Single (İndekssiz),ID=500000,MySQL,4.2175,0.24
+Select Single (İndekssiz),ID=500000,MongoDB,0.444,2.25
+Select Range (İndekssiz),2022 Yili,MySQL,4.228,0.24
+Select Range (İndekssiz),2022 Yili,MongoDB,0.0019,537.26
+Complex Query (İndekssiz),Kategori Satis,MySQL,3.506,0.29
+Complex Query (İndekssiz),Kategori Satis,MongoDB,0.644,1.55
+Update (İndekssiz),New York,MySQL,4.1736,0.24
+Update (İndekssiz),New York,MongoDB,0.509,1.96
+Delete (İndekssiz),Churn Olanlar,MySQL,4.0042,0.25
+Delete (İndekssiz),Churn Olanlar,MongoDB,0.3837,2.61
+Select Single (İndeksli),ID=500000,MySQL,0.0017,603.83
+Select Single (İndeksli),ID=500000,MongoDB,0.0119,83.9
+Select Range (İndeksli),2022 Yili,MySQL,0.0017,590.74
+Select Range (İndeksli),2022 Yili,MongoDB,0.0018,548.19
+Complex Query (İndeksli),Kategori Satis,MySQL,3.4282,0.29
+Complex Query (İndeksli),Kategori Satis,MongoDB,0.4942,2.02
+Update (İndeksli),New York,MySQL,3.9111,0.26
+Update (İndeksli),New York,MongoDB,0.5463,1.83
+Delete (İndeksli),Churn Olanlar,MySQL,3.8239,0.26
+Delete (İndeksli),Churn Olanlar,MongoDB,0.3923,2.55
+Join Query (İndeksli),Inner Join vs Lookup,MySQL,0.0147,67.81
+Join Query (İndeksli),Inner Join vs Lookup,MongoDB,0.1497,6.68
