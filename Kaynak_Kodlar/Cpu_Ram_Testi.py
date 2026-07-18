@@ -2,15 +2,13 @@ import time
 import psutil
 from sqlalchemy import create_engine, text
 from pymongo import MongoClient
-
-MYSQL_URI = "mysql+pymysql://root:ahmed123@localhost/Sales_Transactions_Performans"
-MONGO_URI = "mongodb://localhost:27017/" 
+from config import MONGO_COLLECTION, MONGO_DB, MONGO_URI, MYSQL_URI
 
 def run_resource_test():
     print(" CPU and RAM Test")
     mysql_engine = create_engine(MYSQL_URI)
     mongo_client = MongoClient(MONGO_URI)
-    mongo_collection = mongo_client["performance_analysis_mongodb"]["performance_results"]
+    mongo_collection = mongo_client[MONGO_DB][MONGO_COLLECTION]
 
     # CPU percentage shoud be reseted before starting to get accurate results of each database
     psutil.cpu_percent(interval=None)
@@ -38,8 +36,8 @@ def run_resource_test():
     print(f" MySQL Ortalama CPU Kullanımı : % {mysql_cpu:.1f}")
     print(f" MySQL Bellek  Kullanımı: {mysql_ram_diff:.2f} MB")
 
-  # MongocB Test
-    print("\ mongodb Test Ediliyor")
+    # MongoDB Test
+    print("\nMongoDB test starts...")
     mongo_pipeline = [{"$group": {"_id": "$product_category", "rev": {"$sum": "$total_sales"}}}, {"$sort": {"rev": -1}}, {"$limit": 5}]
     #since mongodb is schema based + json based data is retrieved as json too
     psutil.cpu_percent(interval=None) # REset once again for the other test

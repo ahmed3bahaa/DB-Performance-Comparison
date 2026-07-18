@@ -1,32 +1,58 @@
-import pandas as pd
 import numpy as np
+import pandas as pd
 
 
-print("Data uploading...")
-df = pd.read_csv(r"veri_seti\retail_data.csv")
+DATE_COLUMNS = [
+    "transaction_date",
+    "last_purchase_date",
+    "product_manufacture_date",
+    "product_expiry_date",
+    "promotion_start_date",
+    "promotion_end_date",
+]
 
 
-df.columns = df.columns.str.lower().str.strip().str.replace(' ', '_').str.replace('-', '_')
+def temizle(input_file, output_file):
+    """Clean the raw retail dataset and write a normalized CSV for benchmarks."""
+    print("Data uploading...")
+    output_file = pd.io.common.stringify_path(output_file)
 
-# 3. Tarih Sütunlarını Dönüştür
-# Not: Veri setindeki tarih sütunlarının tam isimlerini buraya ekle
-date_columns = ['transaction_date', 'last_purchase_date', 'product_manufacture_date', 'product_expiry_date', 'promotion_start_date', 'promotion_end_date']
-print("changing date related columns into their DATETIME right format...")
-for col in date_columns:
-    if col in df.columns:
-        # errors='coerce' hatalı formatları NaT (Not a Time) yapar, program çökmez
-        df[col] = pd.to_datetime(df[col], errors='coerce') 
+    try:
+        df = pd.read_csv(input_file)
+    except FileNotFoundError:
+        print(f"Input dataset not found: {input_file}")
+        return False
 
-# 4. Gizli Eksik Verileri Temizle 
+    df.columns = (
+        df.columns.str.lower()
+        .str.strip()
+        .str.replace(" ", "_", regex=False)
+        .str.replace("-", "_", regex=False)
+    )
 
-df.replace(['N/A', 'NA', 'Unknown', '-', ' ', ''], np.nan, inplace=True)
+    print("Changing date columns into datetime format...")
+    for col in DATE_COLUMNS:
+        if col in df.columns:
+            df[col] = pd.to_datetime(df[col], errors="coerce")
 
-# Benzersiz değer sayısı az olan sütunları bul (örneğin 20'den az benzersiz değer varsa)
-for col in df.select_dtypes(include=['object']).columns:
-    if df[col].nunique() < 20:
-        df[col] = df[col].astype('category')
+    df.replace(["N/A", "NA", "Unknown", "-", " ", ""], np.nan, inplace=True)
 
-# Clean data location
-df.to_csv(r"veri_seti\cleaned_master_1m.csv", index=False)
-print("Process Completed!")
-# 
+    for col in df.select_dtypes(include=["object"]).columns:
+        if df[col].nunique() < 20:
+            df[col] = df[col].astype("category")
+
+    from pathlib import Path
+
+    Path(output_file).parent.mkdir(parents=True, exist_ok=True)
+    df.to_csv(output_file, index=False)
+    print("Process completed!")
+    return True
+
+
+if __name__ == "__main__":
+    from config import DATA_DIR
+
+    temizle(
+        input_file=DATA_DIR / "retail_data.csv",
+        output_file=DATA_DIR / "cleaned_master_1m.csv",
+    )

@@ -1,17 +1,15 @@
 import time
 import csv
-import os
 from datetime import datetime
 from sqlalchemy import create_engine, text
 from pymongo import MongoClient
-
-MYSQL_URI = "mysql+pymysql://root:ahmed123@localhost/Sales_Transactions_Performans"
-MONGO_URI = "mongodb://localhost:27017/" 
+from config import MONGO_COLLECTION, MONGO_DB, MONGO_URI, MYSQL_URI, RESULTS_CSV, ensure_results_dir
 
 def log_to_csv(test_name, test_detail, db_name, response_time):
     throughput = round(1 / response_time, 2) if response_time > 0 else 0
-    file_exists = os.path.isfile('Sonuclar_Ve_Loglar\performans_loglari.csv')
-    with open('Sonuclar_Ve_Loglar\performans_loglari.csv', mode='a', newline='', encoding='utf-8') as file:
+    ensure_results_dir()
+    file_exists = RESULTS_CSV.is_file()
+    with open(RESULTS_CSV, mode='a', newline='', encoding='utf-8') as file:
         writer = csv.writer(file)
         if not file_exists:
             writer.writerow(['Test Turu', 'Satir Sayisi / Detay', 'Veritabani', 'Response Time (Sn)', 'Throughput (Islem/Sn)'])
@@ -39,7 +37,7 @@ def runtests(with_indexes=True):
     
     mysql_engine = create_engine(MYSQL_URI)
     mongo_client = MongoClient(MONGO_URI)
-    mongo_collection = mongo_client["performance_analysis_mongodb"]["performance_results"]
+    mongo_collection = mongo_client[MONGO_DB][MONGO_COLLECTION]
 
     if with_indexes:
         create_indexes(mysql_engine, mongo_collection)
