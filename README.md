@@ -7,16 +7,13 @@
 
 <br />
 <div align="center">
-  <a href="https://github.com/ahmed3bahaa/DB-Performance-Comparison">
-    <img src="docs/images/logo-placeholder.svg" alt="Database Performance Comparison logo placeholder" width="90" height="90">
-  </a>
 
   <h3 align="center">Database Performance Comparison</h3>
 
   <p align="center">
     Python benchmark project comparing MySQL and MongoDB performance on the same sales transaction workload with logs, charts, and a report.
     <br />
-    <a href="docs/GITHUB_DESCRIPTION.md"><strong>Explore the docs Â»</strong></a>
+    <a href="docs/GITHUB_DESCRIPTION.md"><strong>Explore the docs</strong></a>
     <br />
     <br />
     <a href="#usage">View Usage</a>
@@ -46,7 +43,6 @@
 
 ## About The Project
 
-[![Project overview placeholder][project-screenshot]](#usage)
 
 Python benchmark project comparing MySQL and MongoDB performance on the same sales transaction workload with logs, charts, and a report.
 
@@ -59,7 +55,6 @@ The repository currently offers:
 - CPU and RAM usage measurement
 - Generated CSV logs and chart PNG outputs
 
-This README follows the shared template requested for the repository set and keeps the claims limited to files and documentation present in this project.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -120,31 +115,13 @@ python Kaynak_Kodlar/Join.py
 python Kaynak_Kodlar/Grafik_Olusturucu.py
 ~~~
 
-### Visual Placeholders
-
-Placeholder images are included under `docs/images/` so you can replace them manually later without changing the README layout.
-
-<p align="center">
-  <img src="docs/images/project-overview-placeholder.svg" alt="Database Performance Comparison overview placeholder" width="48%">
-  <img src="docs/images/workflow-placeholder.svg" alt="Database Performance Comparison workflow placeholder" width="48%">
-</p>
-
-Suggested final visuals:
-
-- Project overview screenshot or main terminal output.
-- Workflow, architecture, or data-flow diagram.
-- Example result, dashboard, report, or generated artifact screenshot.
-- Short GIF only when it is small and useful.
-
-Avoid committing large raw videos, private datasets, credentials, runtime logs, or generated secrets. Use sanitized screenshots and diagrams.
-
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ## How It Works
 
-`	ext
+```text
 Sales CSV dataset -> cleaning script -> MySQL and MongoDB loads -> benchmark operations -> CSV logs -> generated charts
-`
+```
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -166,18 +143,16 @@ Run the most relevant checks for this repository:
 python -m py_compile Kaynak_Kodlar/*.py
 ~~~
 
-Some validations depend on local tools, services, datasets, API credentials, or a configured lab environment.
+Live checks need the matching local services, datasets, credentials, or lab tools installed first.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ## Roadmap
 
-- [ ] Replace placeholder images with final screenshots or diagrams.
-- [ ] Keep setup commands synchronized with the current project files.
-- [ ] Add more examples or test fixtures when the project grows.
-- [ ] Add a repository-level license if the project will be reused outside its original context.
-
-See the [open issues](https://github.com/ahmed3bahaa/DB-Performance-Comparison/issues) for proposed features and known issues.
+- Add a short dataset setup guide so the benchmark can be repeated from a clean machine.
+- Keep the generated charts and CSV logs tied to the script that created them.
+- Add one command that runs the full benchmark sequence in the intended order.
+- Document hardware, database versions, and index settings beside future benchmark results.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -216,7 +191,7 @@ Contributions are welcome for documentation, examples, tests, and implementation
 
 ## License
 
-No repository-level license file was verified in this project. Add a license before reuse or distribution outside the intended coursework, lab, or prototype context.
+This repository does not include a root license yet. Add one before reusing or distributing the project outside its original coursework, lab, or prototype context.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -243,4 +218,3 @@ Project Link: [https://github.com/ahmed3bahaa/DB-Performance-Comparison](https:/
 [stars-url]: https://github.com/ahmed3bahaa/DB-Performance-Comparison/stargazers
 [issues-shield]: https://img.shields.io/github/issues/ahmed3bahaa/DB-Performance-Comparison.svg?style=for-the-badge
 [issues-url]: https://github.com/ahmed3bahaa/DB-Performance-Comparison/issues
-[project-screenshot]: docs/images/project-overview-placeholder.svg
